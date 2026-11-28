@@ -1,5 +1,5 @@
 /* ============================================================
-   dl-page.js  v3.6.8
+   dl-page.js  v3.6.9
    Download Page — Pulse of Perseverance (P3)
    Repo: tparis7/Download-Page-Redesign
    ============================================================
@@ -32,6 +32,14 @@
    • Nav v2: the shared public-site nav (Website Folder/site-chrome/
      apply-nav.py) replaces the page's own .dl-nav / .dl-mobile-menu.
    • "900+ users connected" -> 1,200+.
+   v3.6.9 (2026-11-28):
+   • Final CTA standardised with the homepage's (Thomas): header
+     "Your next chapter starts here." with the crimson on "here.",
+     one-line lede "Mentors, scholarships and jobs in one free app."
+     (no em dashes), the homepage's type sizes, badge row, crimson
+     glow and spacing, padding 68 -> 44px (48 -> 36px on phones).
+     The section's QR card is hidden, not deleted (the hero keeps
+     its own QR); the note keeps its words in the homepage's style.
    v3.6.8 (2026-11-28):
    • What's new: the redesign is on Android too (2.1.0 at 100% on
      Google Play, Nov 28). The header says update from the App
@@ -251,7 +259,7 @@
 '.qr-card{background:#fff;border-radius:16px;padding:10px;text-align:center;flex-shrink:0;width:148px;box-shadow:0 16px 50px rgba(0,0,0,.35)}',
 '.qr-card img{width:100%;height:auto;border-radius:8px}',
 '.qr-label{display:block;text-align:center;font-size:10px;color:var(--maroon);font-weight:700;margin-top:6px;letter-spacing:1.5px;text-transform:uppercase;line-height:1.6}',
-'.dl-final-cta .qr-card{width:130px}',
+'.dl-final-cta .qr-card{display:none} /* v3.6.9: hidden so the CTA matches the homepage; the hero keeps its QR. Was width:130px */',
 '.store-badges{display:flex;flex-direction:column;gap:10px}',
 '.store-badges img{height:48px;cursor:pointer;transition:transform .15s}',
 '.store-badges img:hover{transform:scale(1.04)}',
@@ -360,13 +368,20 @@
 '.dl-talent-stat .label{font-size:13px;color:var(--light-text);margin-top:6px;line-height:1.5}',
 
 '/* ===== FINAL CTA ===== */',
-'.dl-final-cta{background:linear-gradient(135deg,#2e0614 0%,#4a1020 50%,#2e0614 100%);padding:68px 48px;text-align:center}',
-'.dl-final-cta-inner{max-width:900px;margin:0 auto}',
-'.dl-final-cta h2{font-family:"Bricolage Grotesque",sans-serif;font-size:46px;font-weight:600;color:#fff;margin-bottom:18px;letter-spacing:-0.01em;}',
+'/* v3.6.9: same sizes, spacing and background as the homepage .final-cta (hp2-combined.js) */',
+'.dl-final-cta{position:relative;overflow:hidden;background:linear-gradient(135deg,#2e0614 0%,#4a1020 50%,#2e0614 100%);padding:44px 48px;text-align:center;color:#fff}',
+'.dl-final-cta::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 70% at 50% 40%,rgba(217,58,58,.15),transparent 70%);pointer-events:none}',
+'.dl-final-cta-inner{max-width:900px;margin:0 auto;position:relative;z-index:1}',
+'.dl-final-cta h2{font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(30px,3.6vw,46px);font-weight:600;line-height:1.12;color:#fff;margin-bottom:12px;letter-spacing:-0.02em}',
 '.dl-final-cta h2 .highlight{color:var(--crimson)}',
-'.dl-final-cta .sub{font-size:16px;color:rgba(255,255,255,.7);margin-bottom:36px;line-height:1.6}',
-'.dl-final-cta .final-cta-row{display:flex;justify-content:center;gap:22px;align-items:flex-end;margin-bottom:20px}',
-'.dl-final-cta .final-cta-note{font-size:13px;color:#fff;margin-top:32px}',
+'.dl-final-cta .sub{font-size:16px;color:rgba(255,255,255,.7);max-width:540px;margin:0 auto 24px;line-height:1.6}',
+'.dl-final-cta .final-cta-row{display:flex;justify-content:center;align-items:center;margin-bottom:20px}',
+'.dl-final-cta .final-cta-row .store-badges{flex-direction:row;gap:14px;justify-content:center;align-items:center}',
+'.dl-final-cta .store-badges a{display:block;transition:transform var(--transition)}',
+'.dl-final-cta .store-badges a:hover{transform:translateY(-2px)}',
+'.dl-final-cta .store-badges img{height:48px;width:auto;display:block}',
+'.dl-final-cta .store-badges img:hover{transform:none}',
+'.dl-final-cta .final-cta-note{font-size:14px;color:rgba(255,255,255,.55);margin-top:0;line-height:1.6}',
 '.dl-final-cta .final-cta-note strong{color:#fff!important;font-weight:600}',
 
 '/* ===== FOOTER (pixel-match to homepage hp-shared-sections.js) ===== */',
@@ -462,10 +477,12 @@
 '  .dl-talent-stat:hover{transform:none}',
 '  .dl-talent-stat .num{font-size:22px;line-height:1}',
 '  .dl-talent-stat .label{font-size:11.5px;margin-top:2px;max-width:260px;line-height:1.35}',
-'  .dl-final-cta{padding:48px 20px}',
-'  .dl-final-cta h2{font-size:32px}',
+'  .dl-final-cta{padding:36px 20px}',
+'  .dl-final-cta h2{font-size:clamp(25px,6.8vw,32px)}',
+'  .dl-final-cta .sub{font-size:13.5px}',
 '  .dl-final-cta .final-cta-row{flex-direction:column;align-items:center;gap:16px}',
 '  .dl-final-cta .final-cta-row .store-badges{flex-direction:row}',
+'  .dl-final-cta .store-badges img{height:42px}',
 '  .dl-footer{padding:40px 20px 24px}',
 '  .dl-footer-grid{grid-template-columns:1fr 1fr;gap:24px 16px}',
 '  .dl-footer-brand{grid-column:1 / -1}',
@@ -474,12 +491,12 @@
 '}',
 '@media(max-width:480px){',
 '  .dl-section-header h2{font-size:30px}',
-'  .dl-final-cta h2{font-size:26px}',
 '  .store-badges img{height:42px}',
 '  .qr-card{display:none}',
 '  .dl-talent-statement h2{font-size:30px}',
 '  .dl-talent-stat .num{font-size:32px}',
 '}',
+'@media(max-width:420px){.dl-final-cta{padding-left:14px;padding-right:14px}}',
     '/* ═══ Public-site nav v2 (Sep 2026). Shared by the nine public pages; source of truth is Website Folder/site-chrome/apply-nav.py, re-run it rather than editing this block by hand. Selectors carry three classes on purpose: pages own rules like .pp-mob-overlay a:last-child (0,2,1) and .dl-page a (0,1,1) that would otherwise win. ═══ */',
     '.p3-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; display: flex; align-items: center; justify-content: space-between; gap: 0; height: auto; padding: 16px 40px; background: transparent; transition: background 0.3s, box-shadow 0.3s, backdrop-filter 0.3s; }',
     '.p3-nav.scrolled { background: rgba(26, 26, 26, 0.95) !important; -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px) !important; box-shadow: 0 2px 20px rgba(0,0,0,0.15); }',
@@ -847,9 +864,9 @@
     var inner = el('div', { className: 'dl-final-cta-inner' });
 
     var h2 = el('h2');
-    h2.innerHTML = 'Your journey <span class="highlight">starts here.</span>';
+    h2.innerHTML = 'Your next chapter starts <span class="highlight">here.</span>';
     inner.appendChild(h2);
-    inner.appendChild(el('p', { className: 'sub' }, 'Download Pulse Launch free on iOS or Android. Your mentor \u2014 and your next opportunity \u2014 are one tap away.'));
+    inner.appendChild(el('p', { className: 'sub' }, 'Mentors, scholarships and jobs in one free app.'));
 
     var row = el('div', { className: 'final-cta-row' });
     var qr = el('div', { className: 'qr-card' });
