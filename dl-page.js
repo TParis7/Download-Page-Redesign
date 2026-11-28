@@ -1,5 +1,5 @@
 /* ============================================================
-   dl-page.js  v3.6.7
+   dl-page.js  v3.6.8
    Download Page — Pulse of Perseverance (P3)
    Repo: tparis7/Download-Page-Redesign
    ============================================================
@@ -32,6 +32,15 @@
    • Nav v2: the shared public-site nav (Website Folder/site-chrome/
      apply-nav.py) replaces the page's own .dl-nav / .dl-mobile-menu.
    • "900+ users connected" -> 1,200+.
+   v3.6.8 (2026-11-28):
+   • What's new: the redesign is on Android too (2.1.0 at 100% on
+     Google Play, Nov 28). The header says update from the App
+     Store or Google Play; the "Coming to Android soon" note is gone,
+     and the section's bottom padding matches its top (64px, 48px on
+     phones) now that the note no longer fills it.
+   • Third card is Career Pathways (was Timeline & Pathways): the 2.1.0
+     tracks, 17 career tracks plus school tracks, open to every age (the
+     old line described Discover's ranking, which is 18+). Same image.
    v3.6.7 (2026-11-12):
    • 860 to 1024px wide (an open iPhone Duo in Safari): hero side by
      side, the three Talent stat cards in one row.
@@ -267,7 +276,7 @@
 '@media (min-width: 1025px){.dl-hero-text h1{font-size:clamp(34px, 3.3vw, 47px)}}',
 
 '/* ===== WHAT IS NEW (Sep 2026, the redesign) ===== */',
-'.dl-new{background:#fff;padding:64px 48px 36px;position:relative;overflow:hidden}',
+'.dl-new{background:#fff;padding:64px 48px;position:relative;overflow:hidden}',
 '.dl-new::before{content:"";position:absolute;left:50%;top:-160px;width:900px;height:440px;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(217,58,58,.10),transparent 70%);pointer-events:none}',
 '.dl-new-inner{max-width:1240px;margin:0 auto;position:relative}',
 '.dl-new-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}',
@@ -276,7 +285,6 @@
 '.dl-new-body{padding:18px 20px 22px}',
 '.dl-new-body h3{font-family:"Bricolage Grotesque",sans-serif;font-size:17px;font-weight:600;color:var(--dark);margin-bottom:6px;letter-spacing:-0.005em}',
 '.dl-new-body p{font-size:13px;color:var(--light-text);line-height:1.55}',
-'.dl-new-note{text-align:center;font-size:13px;color:var(--light-text);margin-top:26px}',
 '.dl-age{display:inline-flex;align-items:center;gap:4px;margin-left:8px;vertical-align:1px;font-family:"Plus Jakarta Sans",sans-serif;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#17694A;background:rgba(23,122,82,.1);border-radius:50px;padding:3px 8px 3px 6px;line-height:1;white-space:nowrap}',
 '.dl-age svg{flex:none;width:12px;height:12px}',
 '/* A phone standing in a tile, clipped at the tile bottom so the top of the screen shows. */',
@@ -423,7 +431,7 @@
 '  .dl-look-text>span{display:none}',
 '  .dl-look-meta{display:block}',
 '  .hero-iphone{width:260px}',
-'  .dl-new{padding:48px 20px 26px}',
+'  .dl-new{padding:48px 20px}',
 '  .dl-new-grid{gap:12px}',
 '  .dl-shot-tall{height:210px}',
 '  .dl-page .dl-shot-tall .dl-phone{width:80%;top:14px}',
@@ -431,7 +439,6 @@
 '  .dl-new-body h3{font-size:14px;margin-bottom:6px}',
 '  .dl-new-body .dl-age{display:flex;width:max-content;margin:6px 0 0}',
 '  .dl-new-body p{font-size:12px;line-height:1.5}',
-'  .dl-new-note{font-size:12px;margin-top:18px}',
 '  .dl-features{padding:48px 20px}',
 '  .dl-feature-grid{grid-template-columns:1fr 1fr;gap:12px}',
 '  .dl-fc-vis{height:120px}',
@@ -671,14 +678,14 @@
     var h2 = el('h2');
     h2.innerHTML = 'Same mission. <span>Upgraded.</span>';
     header.appendChild(h2);
-    header.appendChild(el('p', null, 'Every screen rebuilt, new innovative features, and the same account you already have. Update from the App Store.'));
+    header.appendChild(el('p', null, 'Every screen rebuilt, new innovative features, and the same account you already have. Update from the App Store or Google Play.'));
     inner.appendChild(header);
 
     var grid = el('div', { className: 'dl-new-grid' });
     var items = [
       { img: IMG.scrConv,  status: '#bfcacd', title: 'Conversations', tag: '18 and older', desc: 'Private messages with your mentor, safety-screened before delivery.' },
       { img: IMG.scrPulse, status: '#f6f2ff', title: 'Pulse AI', tag: '18 and older', desc: 'A career coach that knows your profile and answers right now.' },
-      { img: IMG.scrPath,  status: '#ced5d7', title: 'Timeline & Pathways', desc: 'Explore careers ranked from your profile, and map where you are headed.' },
+      { img: IMG.scrPath,  status: '#ced5d7', title: 'Career Pathways', desc: 'Start one of 17 career tracks, or one from your school, and climb it step by step.' },
       { img: IMG.scrDark,  status: '#140f1f', title: 'A whole new look', desc: 'Every screen rebuilt from the ground up, in light and dark.' },
     ];
     items.forEach(function(it) {
@@ -695,7 +702,6 @@
       grid.appendChild(card);
     });
     inner.appendChild(grid);
-    inner.appendChild(el('p', { className: 'dl-new-note' }, 'Updated on iOS now. Coming to Android soon.'));
     section.appendChild(inner);
     return section;
   }
