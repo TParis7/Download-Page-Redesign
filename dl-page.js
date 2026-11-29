@@ -1,5 +1,5 @@
 /* ============================================================
-   dl-page.js  v3.6.9
+   dl-page.js  v3.6.10
    Download Page — Pulse of Perseverance (P3)
    Repo: tparis7/Download-Page-Redesign
    ============================================================
@@ -32,6 +32,8 @@
    • Nav v2: the shared public-site nav (Website Folder/site-chrome/
      apply-nav.py) replaces the page's own .dl-nav / .dl-mobile-menu.
    • "900+ users connected" -> 1,200+.
+   v3.6.10 (2026-11-28):
+   • Footer: Annual Report opens the 2026 report in a new tab.
    v3.6.9 (2026-11-28):
    • Final CTA standardised with the homepage's (Thomas): header
      "Your next chapter starts here." with the crimson on "here.",
@@ -167,7 +169,7 @@
     yt:       'https://www.youtube.com/@PulseofPerseverance',
     terms:    'https://www.pulseofp3.org/app-terms-conditions',
     team:     'https://www.pulseofp3.org/about/about#team',
-    annual:   'https://drive.google.com/file/d/1IrFocCsboO6mLZsG3GAlHjmKv_V7a9Sn/view?usp=drive_link',
+    annual:   'https://drive.google.com/file/d/1Z4Ut00CNDaDnOla9-gCBinfzL8AKMzG2/view?usp=drive_link',
     press:    '/about/about#press',
   };
 
@@ -924,7 +926,8 @@
     col2.appendChild(el('h4', null, 'About'));
     col2.appendChild(lnk(LINKS.about, '', 'Our Story'));
     col2.appendChild(lnk(LINKS.team, '', 'Team'));
-    col2.appendChild(lnk(LINKS.annual, '', 'Annual Report'));
+    var annual = lnk(LINKS.annual, '', 'Annual Report'); annual.target = '_blank'; annual.rel = 'noopener';
+    col2.appendChild(annual);
     col2.appendChild(lnk(LINKS.press, '', 'Press'));
     grid.appendChild(col2);
 
